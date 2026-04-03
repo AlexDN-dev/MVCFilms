@@ -1,0 +1,41 @@
+﻿@model Demo1.Models.Film
+
+@{
+    ViewBag.Title = $"{@Model.Titre}";
+    Layout = "_Layout";
+}
+
+<a asp-action="Index" class="px-4 py-2 mb-5 bg-danger text-decoration-none text-white fw-semibold rounded">⬅ Retour à la liste</a>
+
+<div class="card mt-4" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Titre</h5>
+        <div class="card-details">
+            <div>
+                <span class="text-primary fw-semibold">Genre</span>
+                <p class="card-text">@Model.Genre</p>
+            </div>
+            <div>
+                <span class="text-primary fw-semibold">Année</span>
+                <p class="card-text">@Model.Annee</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+@if (TempData["Message"] != null)
+{
+    @TempData["Message"]
+}
+
+<style>
+    .card-details {
+        display: flex;
+        justify-content: space-between;
+    }
+    .card-details div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+</style>

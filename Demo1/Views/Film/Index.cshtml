@@ -1,0 +1,51 @@
+﻿@model Demo1.Controllers.FilmViewModel
+
+@{
+    ViewBag.Title = "Liste de film";
+    Layout = "_Layout";
+}
+
+@if (Model.Films.Any())
+{
+    <h2 class="text-center my-2">Catégorie</h2>
+    <div class="d-flex justify-content-center">
+        @foreach (var genre in Model.Genres)
+        {
+            <a asp-action="Index"
+               asp-route-genre="@genre"
+               class="bg-primary text-decoration-none text-white fw-semibold rounded w-25 text-center py-3 m-2">
+                @genre
+            </a>
+        }
+    </div>
+    <h2 class="text-center my-2">Liste des films @ViewData["Genre"]</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Titre</th>
+            <th scope="col">Genre</th>
+            <th scope="col">Annee</th>
+            <th scope="col">Voir plus</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var f in Model.Films)
+        {
+            <tr>
+                <td>@f.Id</td>
+                <td>@f.Titre</td>
+                <td>@f.Genre</td>
+                <td>@f.Annee</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@f.Id" class="px-3 py-1 mb-5 bg-success text-decoration-none text-white fw-semibold rounded">voir plus</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Aucun film trouvé 😥</p>
+}

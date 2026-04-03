@@ -1,0 +1,64 @@
+﻿@model dynamic
+
+@{
+    ViewBag.Title = "A propos";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">📊 Statistiques des films</h2>
+
+    <div class="row g-4">
+
+        <!-- Total films -->
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm border-0 bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total de films</h5>
+                    <h2>@ViewBag.TotalFilms</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Genres -->
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm border-0 bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Genres différents</h5>
+                    <h2>@ViewBag.TotalGenres</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Genre populaire -->
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm border-0 bg-warning text-dark">
+                <div class="card-body">
+                    <h5 class="card-title">Genre populaire</h5>
+                    <h4>@ViewBag.GenrePopulaire</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plus ancien -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Film le plus ancien</h5>
+                    <p class="fs-4">@ViewBag.PlusAncien</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plus récent -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Film le plus récent</h5>
+                    <p class="fs-4">@ViewBag.PlusRecent</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
