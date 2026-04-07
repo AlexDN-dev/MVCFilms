@@ -44,6 +44,12 @@
         }
         </tbody>
     </table>
+    @if (TempData["AddFilmSuccess"] != null)
+    {
+        <div class="alert alert-success text-center">
+            @TempData["AddFilmSuccess"]
+        </div>
+    }
 }
 else
 {

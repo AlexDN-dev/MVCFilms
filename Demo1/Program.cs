@@ -15,6 +15,10 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 app.MapControllerRoute(
+    name: "films_ajouter",
+    pattern: "films/ajouter",
+    defaults: new { Controller = "Film", action = "Ajouter" });
+app.MapControllerRoute(
     name: "films_genre",
     pattern: "films/{genre}/{action=Index}/{id?}",
     defaults: new {Controller = "Film"});

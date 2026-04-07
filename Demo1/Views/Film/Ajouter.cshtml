@@ -1,0 +1,32 @@
+﻿@model Demo1.Models.Film
+
+@{
+    ViewBag.Title = "Ajouter un film";
+    Layout = "_Layout";
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+<h2 class="text-center my-2">Ajouter un film</h2>
+<div class="w-100 d-flex justify-content-center align-content-center">
+    <form class="w-50" method="post" asp-action="Ajouter">
+        <div class="mb-3">
+            <label asp-for="Titre" class="form-label">Titre</label>
+            <input asp-for="Titre" class="form-control" id="Titre"/>
+            <span asp-validation-for="Titre" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Genre" class="form-label">Genre</label>
+            <input asp-for="Genre" class="form-control" id="Genre"/>
+            <span asp-validation-for="Genre" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Annee" class="form-label">Année</label>
+            <input asp-for="Annee" type="number" class="form-control" id="Annee"/>
+            <span asp-validation-for="Annee" class="text-danger"></span>
+        </div>
+        <div class="w-100 d-flex justify-content-center align-content-center">
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </div>
+    </form>
+</div>

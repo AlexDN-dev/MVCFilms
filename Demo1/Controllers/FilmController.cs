@@ -5,7 +5,7 @@ namespace Demo1.Controllers;
 
 public class FilmController : Controller
 {
-    public readonly List<Film> Films = new()
+    public static List<Film> Films = new()
     {
         new Film
         {
@@ -103,6 +103,25 @@ public class FilmController : Controller
         ViewBag.PlusRecent = plusRecent?.Titre;
         ViewBag.GenrePopulaire = genrePopulaire;
         return View();
+    }
+    [HttpGet]
+    public IActionResult Ajouter()
+    {
+        return View();
+    }
+    [HttpPost]
+    public IActionResult Ajouter(Film film)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(film);
+        }
+
+        int id = Films.Select(f => f.Id).Max();
+        film.Id = id + 1;
+        Films.Add(film);
+        TempData["AddFilmSuccess"] = "Le film a bien été ajouté";
+        return RedirectToAction("Index");
     }
 }
 
